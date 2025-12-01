@@ -274,3 +274,18 @@ i{
     color: #000;
     border: 1px solid #000;
 }
+
+.accordion-button:not(.collapsed) , .accordion-button{
+    background-color: var(--nero);
+    color: var(--gold);
+}
+
+.form-check-input:checked{
+    background-color: var(--nero);
+    border: 1px solid var(--gold);
+}
+
+
+.card-custom{
+    width: 250px;
+}
