@@ -289,3 +289,38 @@ i{
 .card-custom{
     width: 250px;
 }
+
+/* .inputPrezzo{
+    background: var(--gold);
+} */
+
+
+/* modifica del binario */
+input[type="range"]::-webkit-slider-runnable-track {
+  background: var(--nero); /* Colore di sfondo del track */
+  border-radius: 0.5rem;
+  height: 0.5rem; /* Altezza del track */
+}
+
+/* Stile del Puntatore (Thumb) per WebKit */
+input[type="range"]::-webkit-slider-thumb {
+  background-color: var(--gold); /* Colore del thumb */
+}
+
+ /* media queries */
+
+ @media screen and (min-width: 768px) and (max-width: 1023px) {
+    .card-custom {
+        width: 200px;
+    
+    }
+
+ }
+
+ @media screen and (max-width: 767px) {
+    .card-custom {
+        width: 180px;
+    }
+
+ }
+

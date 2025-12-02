@@ -10,6 +10,14 @@ let cardsWrapper = document.querySelector("#cardsWrapper");
 
 
 
+
+let priceInput = document.querySelector("#priceInput")
+let priceNumber = document.querySelector("#priceNumber")
+let wordInput = document.querySelector("#wordInput")
+
+
+
+
 fetch("./Annunci.json").then((response)=> response.json()).then((data)=>{
     console.log(data);
 
@@ -52,16 +60,16 @@ setCategoryFilter();
 
 function showCards(array) {
 
-array.sort((a, b)=> a.price - b.price);
+array.sort((a, b)=> b.price - a.price);
 
 cardsWrapper.innerHTML = "";
 
 
     array.forEach((annuncio)=>{
         let div = document.createElement("div");
-        div.classList.add("col-md-4");
+        div.classList.add("col-12", "col-sm-6", "col-lg-4");
         div.innerHTML = `
-        <div class="card  card-custom my-2 " >
+        <div class="card  card-custom my-2" >
         <img src=${annuncio.image} class="card-img-top" alt="...">
         <div class="card-body">
         <h5 class="card-title">${annuncio.name}</h5>
@@ -78,7 +86,7 @@ cardsWrapper.innerHTML = "";
 
 // showCards(data);
 
-
+// filtro categorie con radiobutton
 let radios = document.querySelectorAll(".form-check-input");
 console.log(radios);
 
@@ -113,8 +121,52 @@ radios.forEach( (button)=> {
     })
 })
 
+// range
+function setPriceInput(){
+let maxPrice = data[0].price;
+priceInput.max = maxPrice;
+priceInput.value = maxPrice;
+priceNumber.innerHTML = maxPrice;
+
+let dataReverse = data.reverse()
+let minPrice = dataReverse[0].price
+priceInput.min = Math.ceil(+minPrice);
+
+}
+setPriceInput();
+
+//  il prezzo min e 12.99 , max 364.99 - conseguenza il prodotto di 365 euro non si vedeva.
+// 365.99 => 365 con il Math.ceil, la risultante del Math.ceil non e il prodotto piu grande del mio array data
+// 
+
+priceInput.addEventListener("input", ()=>{
+    priceNumber.innerHTML = priceInput.value;
+    filterByPrice();
 })
 
-// recap:
-// filtro per categoria
-//  creare per ogni categoria - radio button
+function filterByPrice(){
+    // let filtered = data.filter( (annuncio)=> Number(annuncio.price) <= (priceInput.value))
+     let filtered = data.filter( (annuncio)=> +annuncio.price <= Math.ceil(+priceInput.value))
+    showCards(filtered);
+}
+
+
+wordInput.addEventListener("input", ()=>{
+    filterByWord();
+    
+})
+
+// toLowerCase or toUpperCase - metodi delle stringhe
+
+function filterByWord() {
+
+let filtered = data.filter( (annuncio)=> 
+    annuncio.name.toLowerCase().includes(wordInput.value.toLowerCase() ))
+showCards(filtered)
+}
+
+
+
+})
+
+// fine fetch
